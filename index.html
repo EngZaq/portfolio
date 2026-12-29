@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaid Al-Qaisi, robotics and mechatronics engineering, Amman</title>
+<meta name="description" content="Robots that drive themselves, and what we learned each time they missed. Portfolio of Zaid Al-Qaisi, mechatronics engineering, Amman.">
+<link rel="canonical" href="https://engzaq.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zaid Al-Qaisi">
+<meta property="og:description" content="I build robots that drive themselves, and work out why they didn’t go where they were told.">
+<meta property="og:url" content="https://engzaq.github.io/portfolio/">
+<meta property="og:image" content="https://engzaq.github.io/portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A real track map with two cars racing on it, one on the optimised line">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3e3e3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#262626" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Zaid Al-Qaisi","url":"https://engzaq.github.io/portfolio/","description":"Mechatronics engineering student working on robotics, controls and embedded systems","affiliation":{"@type":"CollegeOrUniversity","name":"University of Jordan"},"sameAs":["https://github.com/EngZaq","https://www.linkedin.com/in/zaid-alqaisi/"]}</script>
+<style>
+@font-face{font-family:Saira;src:url(fonts/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* Colours are a robot's own map: grey = not seen yet, white = free floor, black = wall.
+   On top, motorsport timing colours: purple = fastest, green = held, yellow = caution.
+   Drawn like an instrument: hairlines, light wide figures, one thick thing at a time. */
+:root{color-scheme:light dark;
+--grey:light-dark(#e3e3e3,#262626);--free:light-dark(#fff,#0d0d0d);--wall:light-dark(#000,#f4f4f4);--soft:light-dark(#4d4d4d,#b8b8b8);
+--fast:light-dark(#6a00d4,#b98aff);--field:light-dark(#2c0b57,#210843);--held:light-dark(#00843d,#35c274);--warn:#ffd21f;--hair:light-dark(#0002,#fff3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--free);color:var(--wall);font:17px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,"Segoe UI",sans-serif;font-stretch:115%;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,92px);font-weight:300;font-stretch:120%;letter-spacing:-.02em;line-height:1;white-space:nowrap}h2{font-size:clamp(32px,4.2vw,54px);font-weight:300;letter-spacing:-.012em}h3{font-size:clamp(21px,1.95vw,25px);line-height:1.2;font-weight:500}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--fast)}
+::selection{background:#6a00d4;color:#fff}:focus-visible{outline:2px solid var(--fast);outline-offset:4px}
+.in{max-width:1264px;margin:auto;padding-inline:clamp(20px,5vw,64px)}.band{padding-block:clamp(72px,9.5vw,140px);background:var(--ground)}.white{--ground:var(--free)}.greyb{--ground:var(--grey)}
+.small{font-size:15px;line-height:1.55;color:var(--soft)}canvas,svg{display:block;width:100%}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 72px;align-items:end;margin-bottom:clamp(40px,5.5vw,80px)}.head p{padding-bottom:4px}
+button{font:inherit;color:inherit}.btn,.seg button{min-height:44px;padding:8px 16px;border:1px solid var(--wall);background:none;cursor:pointer;font-size:16px}button{text-wrap:balance}.btn:hover{background:var(--wall);color:var(--free)}
+.seg{display:flex}.seg button+button{margin-left:-1px}.seg [aria-pressed=true]{background:var(--wall);color:var(--free)}.seg [aria-pressed=false]:hover{color:var(--fast)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--wall)}input[type=range]::-moz-range-track{height:1px;background:var(--wall)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--fast);border:5px solid var(--ground);box-shadow:0 0 0 1px var(--fast)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--fast);border:5px solid var(--ground);box-shadow:0 0 0 1px var(--fast)}
+.dial label{display:block}.dial output{float:right;font:300 26px/1.1 Saira,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:24px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:baseline}.bars span{font-size:16px;line-height:1.35}.bars b{font:300 clamp(25px,2.6vw,33px)/1 Saira,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;height:4px;background:linear-gradient(currentColor,currentColor) 0 0/var(--w) 100% no-repeat,var(--hair)}.bars .ok{color:var(--fast)}
+.fig text{font:17px "Atkinson Hyperlegible Next",Verdana,sans-serif;fill:var(--wall)}.fig .n{font:300 25px Saira,sans-serif;font-stretch:115%}.fig .q{fill:var(--soft)}.fig .f{fill:var(--fast)}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.fig text{font-size:20px}.fig .n{font-size:29px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--grey)}#bar .in{display:flex;gap:4px 28px;align-items:center;min-height:60px}#bar nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}#bar a{flex:none;padding:10px 0;text-decoration:none;font-size:16px}#bar nav a:hover{text-decoration:underline}
+#bar .me{font:500 18px Saira,sans-serif;font-stretch:115%;opacity:0;visibility:hidden;transition:opacity .25s}#bar.past{background:var(--free);box-shadow:0 1px var(--hair)}#bar.past .me{opacity:1;visibility:visible}
+#top{background:var(--grey);padding-bottom:clamp(48px,5vw,72px)}.top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 64px;align-items:end;padding-top:clamp(18px,2.6vw,40px)}.top p{font-size:clamp(18px,1.5vw,20px);line-height:1.5}
+.stage{margin-top:clamp(12px,1vw,16px)}#race{margin-inline:auto;max-width:1560px}
+.board{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 72px;padding-top:24px}
+.lap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;margin-bottom:18px}.lap b{font:300 clamp(30px,2.8vw,38px)/1 Saira,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums}.lap i{grid-column:1/-1;height:3px;background:var(--hair)}.lap i s{display:block;height:100%;width:0;background:currentColor}.lap.us{color:var(--fast)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:22px}.ctl .seg{align-items:center}.ctl .seg span{margin-right:12px}
+@media(min-width:1100px){.stage{margin-top:-18px;--w:min(100vw,1560px);--up:calc(var(--w)*.163 - 30px)}.board{margin-top:calc(var(--up)*-1);padding-top:0}.times{width:clamp(330px,27vw,370px)}.note{margin-top:calc(var(--up) + 30px)}}
+@media(max-width:1120px){#bar .me{display:none}}
+@media(max-width:1000px){#bar{position:static}#bar nav{margin:0;width:100%;gap:20px;-webkit-mask:linear-gradient(90deg,#000 88%,#0000);mask:linear-gradient(90deg,#000 88%,#0000);padding-right:40px}html{scroll-padding-top:20px}}
+@media(max-width:760px){.top,.board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding-inline:20px}.stage .board{display:contents}.times{align-self:center}.note{grid-column:1/-1;padding-top:8px}.lap{grid-template-columns:minmax(0,1fr)}.ctl{flex-direction:column;align-items:stretch}.ctl .seg{flex-wrap:wrap}.ctl .seg span{width:100%;margin-bottom:6px}.ctl .seg button{flex:1;padding-inline:4px}}
+</style>
+<header id="bar"><div class="in"><a class="me" href="#top">Zaid Al-Qaisi</a><nav aria-label="Sections"><a href="#racecar">The racecar</a><a href="#method">Our method</a><a href="#tested">Car tests</a><a href="#break-it">Break it</a><a href="#ai">AI project</a><a href="#fooled">What fooled us</a><a href="#built">Also built</a><a href="#people">People</a><a href="#contact">Contact</a><a href="zaid-alqaisi-cv.pdf">CV</a></nav></div></header>
+<main>
+<section id="top">
+  <div class="in top">
+    <h1 id="name">Zaid Al-Qaisi</h1>
+    <p>I study mechatronics in Amman and build robots that drive themselves. The part I like best is working out why they didn’t go where they were told.</p>
+  </div>
+  <div class="stage">
+    <canvas id="race" role="img" aria-label="Map of the team's test hall, made by the car's LiDAR. Two model cars race around it: one down the middle of the lane, one on the optimised line, which is 5.3 seconds a lap faster."></canvas>
+    <div class="in board">
+      <div class="times">
+        <div class="lap us"><span>Our racing line</span><b id="t-us">16.85 s</b><i><s id="b-us"></s></i></div>
+        <div class="lap"><span>Middle of the lane</span><b id="t-mid">22.16 s</b><i><s id="b-mid"></s></i></div>
+        <div class="ctl"><button class="btn" id="play">Pause</button>
+          <div class="seg" role="group" aria-label="Cornering grip in metres per second squared" id="grip"><span>Grip</span><button data-g="0" aria-pressed="false">1.5</button><button data-g="1" aria-pressed="true">2.0</button><button data-g="2" aria-pressed="false">2.5</button></div></div>
+      </div>
+      <div class="note">
+        <p>This is our test hall, as our car’s LiDAR mapped it on 22 December. Both cars have the same motor, the same tyres and the same 3 m/s limit. Only the path is different. The real car <a href="#tested">drove our line</a> the same day.</p>
+        <p class="small" style="margin-top:12px">These are planned laps from the car’s own speed rule, not stopwatch times. The standard minimum-curvature line plans <span id="tum">16.69</span> s, slightly quicker, but it uses all the steering we allow. We kept a margin. <a href="https://github.com/EngZaq/f1tenth_uj_sim/blob/ai/ga-racing-line/tools/ai_racing_line/results_car22dec_ga2/PREDICTIONS.md">See the numbers</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.car{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px 72px;align-items:center}.car p{margin-top:24px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 56px;border-top:1px solid var(--wall);padding-top:24px;margin-top:clamp(40px,5vw,72px)}.who h3{margin-bottom:8px}.who p{font-size:16px;line-height:1.55}
+@media(max-width:900px){.who,.car{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#plan text{font-size:27px}}
+</style>
+<section id="racecar" class="white band"><div class="in">
+  <div class="car">
+    <div><h2>From a box of parts to a car that laps on its own</h2><p>F1TENTH is a racing class for one-tenth-scale cars with no driver and no remote control. Ours is our graduation project at the University of Jordan: three people, a LiDAR, a Jetson Orin Nano and ROS 2.</p></div>
+    <div><svg id="plan" class="fig" viewBox="40 44 690 356" role="img" aria-label="The car from above, to scale: 345 millimetres long, 197 wide, 260 between the axles. The LiDAR near the front sees 270 degrees and is blind behind.">
+      <path d="M439.5 190 361.7 112.2A110 110 0 1 1 361.7 267.8Z" fill="var(--fast)" fill-opacity=".09" stroke="var(--fast)"/>
+      <g fill="none" stroke="var(--wall)" stroke-width="1.5"><path d="M160 92V288M498 92V288"/><path d="M116 140H430L538 154V226L430 240H116Q108 240 108 232V148Q108 140 116 140Z" fill="var(--free)" fill-opacity=".7"/><path d="M538 190H550M550 126Q556.500 126 556.500 134V246Q556.500 254 550 254"/><g fill="var(--free)"><rect x="118" y="62" width="84" height="30" rx="7"/><rect x="118" y="288" width="84" height="30" rx="7"/><rect x="456" y="62" width="84" height="30" rx="7"/><rect x="456" y="288" width="84" height="30" rx="7"/></g></g>
+      <path d="M82 190H590" stroke="var(--soft)" stroke-dasharray="16 5 3 5" fill="none"/>
+      <circle cx="439.500" cy="190" r="29" fill="var(--free)" stroke="var(--fast)" stroke-width="1.500"/><circle cx="439.500" cy="190" r="6" fill="var(--fast)"/>
+      <g stroke="var(--soft)" fill="none"><path d="M160 326V352M498 326V352M160 344H498M108 246V390M556.500 262V390M108 382H556.500M110 62H56M110 318H56M64 62V318"/><path d="M510 106 560 62"/><path stroke="var(--wall)" stroke-width="1.500" d="M156 348l8-8M494 348l8-8M104 386l8-8M552.500 386l8-8M60 66l8-8M60 322l8-8"/></g>
+      <g text-anchor="middle"><rect x="280" y="330" width="98" height="26" fill="var(--free)"/><text x="329" y="350">260 mm</text><rect x="280" y="368" width="98" height="26" fill="var(--free)"/><text x="329" y="388">345 mm</text><g transform="translate(64 190) rotate(-90)"><rect x="-50" y="-12" width="100" height="24" fill="var(--free)"/><text y="6">197 mm</text></g></g>
+      <text x="566" y="66" class="f">LiDAR, 270°</text>
+    </svg><p class="small" style="margin-top:14px">From above, to scale, from our own measurements. The body is simplified.</p></div>
+  </div>
+  <div class="who">
+    <div><h3>Zaid</h3><p>Sensors and calibration, the simulator and its results, the vehicle model, the predictive controller (MPC), and the racing lines: minimum curvature and our genetic algorithm.</p></div>
+    <div><h3>Moatasem</h3><p>The electrical system, the pure pursuit driver and the centre line, the EKF that fuses the sensors, and the safety system.</p></div>
+    <div><h3>Ahmad</h3><p>The mechanical design, obstacle avoidance, odometry, and knowing where the car is: SLAM and AMCL.</p></div>
+  </div>
+</div></section>
+
+<style>
+#method{padding-top:0}.loop{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 32px}.loop li{counter-increment:n}.loop h3{margin:20px 0 8px}.loop h3::before{content:counter(n) ". "}.loop p{font-size:16px;line-height:1.5}
+.post{height:220px;display:flex;gap:20px;align-items:flex-end;border-bottom:1px solid var(--wall);margin-right:-32px;position:relative}.loop li:last-child .post{margin-right:0}.post div{display:flex;flex-direction:column;justify-content:flex-end}.post b{font:300 clamp(23px,2.5vw,32px)/1 Saira,sans-serif;font-stretch:112%;white-space:nowrap}.post span{font-size:15px;color:var(--soft);margin:4px 0 8px}.post i{width:4px;height:calc(var(--h)*1.3px);background:currentColor}.post .ok{color:var(--fast)}.post .ok span{color:inherit}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px 72px;margin-top:clamp(72px,8vw,120px)}
+#rules-list div{grid-template-columns:minmax(0,11em) minmax(0,1fr)}
+.tally{display:grid;gap:12px;margin-top:28px}.tally>div{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.tally b{font-weight:400;width:9em}.tally i{width:16px;aspect-ratio:1;background:var(--held)}.tally .half i{background:var(--warn)}.tally .no i{background:none;border:1.5px solid var(--wall)}
+@media(max-width:1000px){.loop{grid-template-columns:minmax(0,1fr);gap:28px}.loop li{display:grid;grid-template-columns:minmax(0,136px) minmax(0,1fr);gap:0 24px}.post,.loop li:last-child .post{grid-row:1/3;height:170px;margin:0;gap:12px}.post i{height:calc(var(--h)*.95px)}.loop h3{margin:0 0 6px;align-self:end}.post b{font-size:24px}.post div+div b,.post div:has(+div) b{font-size:20px}}
+@media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#rules-list div{grid-template-columns:minmax(0,1fr)}.tally b{width:100%}}
+</style>
+<section id="method" class="white band"><div class="in">
+  <div class="head"><h2>We don’t tune by feel</h2><p>Our track is taken down every evening and rebuilt every morning, so a number that only worked yesterday is worth nothing. We need to know why something works. So the changes that matter go round the same loop. This is one full turn of it, from 22 December, on the optimised line at up to 3 m/s.</p></div>
+  <ol class="loop">
+    <li><div class="post"><div style="--h:60.6"><b>4.3 cm</b><span>predicted</span><i></i></div></div><h3>Predict</h3><p>Before the car moves, the simulator says how far off the line it will be.</p></li>
+    <li><div class="post"><div style="--h:100"><b>7.1 cm</b><span>measured</span><i></i></div></div><h3>Drive</h3><p>Same settings on the real car, every sensor recorded. The prediction was wrong. At its worst the car was 20 cm off.</p></li>
+    <li><div class="post"><div style="--h:84.7"><b>1.05×</b><span>left</span><i></i></div><div style="--h:100"><b>1.24×</b><span>right</span><i></i></div></div><h3>Find the cause</h3><p>The gyro showed the car turning more than we asked it to, and not equally on both sides.</p></li>
+    <li><div class="post"><div style="--h:91.5"><b>6.5 cm</b><span>corrected model</span><i></i></div></div><h3>Test the cause</h3><p>We put the measured steering into the simulator. If we were right, it should now miss like the real car. It does.</p></li>
+    <li><div class="post"><div class="ok" style="--h:69"><b>4.9 cm</b><span>new prediction</span><i></i></div></div><h3>Change one thing</h3><p>Only then did we correct the controller, for steering and nothing else. The next prediction is on record before the car drives it.</p></li>
+  </ol>
+  <p class="small" style="margin-top:28px">Error is the RMS distance from the racing line. <a href="https://github.com/EngZaq/f1tenth_uj/commit/3585215">The analysis</a> and <a href="https://github.com/EngZaq/f1tenth_uj/commit/6c5afca">the left and right fit</a></p>
+  <div class="rules">
+    <div><h3>We keep score of our predictions</h3><p style="margin-top:12px">On 13 December we ran 20 simulator tests, each with a prediction written first. Three crashes in a row had one cause: the controller still thought it was steering our own car, with its 26 cm wheelbase. The simulator’s car has 33. Corrected, two of the three finished clean.</p><div class="tally" id="tally"></div><p class="small" style="margin-top:20px"><a href="https://github.com/EngZaq/f1tenth_uj_sim/tree/ai/ga-racing-line/tools/ai_racing_line/gym/results">Every prediction and result</a></p></div>
+    <div><h3>What counts as a test</h3><dl id="rules-list" style="margin-top:8px">
+      <div><dt>The pass rule comes first</dt><dd>For braking: five stops from steady speed, none bouncing back above 300 ERPM (electrical motor rpm). Written before the run.</dd></div>
+      <div><dt>Slow before fast</dt><dd>Wheels in the air, then the floor. A higher speed opens only when the one below it has passed.</dd></div>
+      <div><dt>A second ruler</dt><dd>Stops are measured by laser against a wall. The wheel sensor said 3 cm when the car had really rolled 13.</dd></div>
+      <div><dt>Runs can be replayed</dt><dd>Replaying the 6 December laps from the recordings gave back the same steering almost exactly, with a correlation of 0.998 or better.</dd></div>
+      <div><dt>Failures stay in</dt><dd>The results log has 80 entries since 14 November. The failed, refused and unfinished runs are all there.</dd></div>
+    </dl></div>
+  </div>
+</div></section>
+
+<style>
+#tested{padding-top:0}.run{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 88px;align-items:center;padding:clamp(32px,3.6vw,48px) 0;border-top:1px solid var(--hair)}.run:first-of-type{border-color:var(--wall)}.run h3{margin:6px 0 12px;font-size:clamp(22px,2.2vw,28px);font-weight:400}
+.nine{display:flex;flex-wrap:wrap;gap:8px}.nine i{width:clamp(20px,2.2vw,28px);aspect-ratio:1;background:var(--held)}.nine b{width:100%;font:300 clamp(25px,2.6vw,33px)/1.2 Saira,sans-serif;font-stretch:115%}
+.limit{position:relative;padding-top:34px}.limit u{position:absolute;top:0;bottom:0;border-left:1px dashed var(--wall);padding-left:10px;text-decoration:none;font-size:15px;line-height:1.3}
+.run svg{max-width:480px}@media(max-width:820px){.run{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tested" class="white band"><div class="in">
+  <div class="head"><h2>Seven questions we put to the car</h2><p>In the order we asked them, from wheels in the air to 3 m/s. Moatasem designed most of these procedures and built the safety system they put under stress. I wrote the first version of its path check. <a href="https://github.com/EngZaq/f1tenth_uj/blob/moatasem/fixes-20261223/docs/real_car/REAL_CAR_TEST_RESULTS.md">The full results log</a></p></div>
+  <article class="run"><div><p class="small">Wheels in the air, 14 to 16 November</p><h3>Does “speed zero” stop the motor?</h3><p>No. Told to stop from 0.5 m/s, the motor kicked back up to the equivalent of 0.94, and four stops out of five failed. Braking with 5 A of current instead gave 23 clean stops at three speeds. We never use speed zero to stop now.</p></div>
+    <div class="bars"><div style="--w:100%"><span>Worst kick after “speed zero”</span><b>7,644 ERPM</b><i></i></div><div class="ok" style="--w:2.6%"><span>After a 5 A brake</span><b>197 ERPM</b><i></i></div></div></article>
+  <article class="run"><div><p class="small">Wheels in the air, 22 November</p><h3>What if the software dies while driving?</h3><p>We killed the control program with the motor running. The motor controller braked by itself, well inside our 0.40 s limit. Before we set that up, it let go after about a second and coasted.</p></div>
+    <div class="bars limit"><u style="left:40%">0.40 s limit</u><div style="--w:100%"><span>Before: let go</span><b>about 1 s</b><i></i></div><div class="ok" style="--w:29%"><span>Now: brakes</span><b>0.29 s</b><i></i></div></div></article>
+  <article class="run"><div><p class="small">On the floor, 22 November and 2 December</p><h3>How tightly can it really turn?</h3><p>We held the steering at fixed angles, drove full circles at 0.3 m/s and fitted a circle to each path. Left and right are not the same, so the car now steers from a measured table for each side.</p></div>
+    <svg class="fig" viewBox="0 0 440 236" role="img" aria-label="Tightest circles to scale: 0.70 metres radius to the left, 0.80 metres to the right"><g fill="none" stroke="var(--wall)" stroke-width="1.5"><circle cx="110" cy="118" r="98"/><circle cx="320" cy="118" r="112"/></g><g fill="var(--wall)"><rect x="193" y="85" width="5" height="11"/><rect x="218" y="85" width="5" height="11"/><rect x="193" y="113" width="5" height="11"/><rect x="218" y="113" width="5" height="11"/></g><rect x="197.5" y="82" width="21" height="48" rx="3" fill="var(--fast)"/><g text-anchor="middle"><text x="100" y="108" class="q">Left</text><text x="100" y="140" class="n">0.70 m</text><text x="330" y="108" class="q">Right</text><text x="330" y="140" class="n">0.80 m</text></g></svg></article>
+  <article class="run"><div><p class="small">On the floor, 2 December</p><h3>Does it know where it is?</h3><p>One lap, back to the same mark on the floor. A perfect estimate would end at zero. We compared the methods on the same recording, so nothing changed but the method.</p></div>
+    <svg class="fig" viewBox="0 0 480 232" role="img" aria-label="How far from the mark each estimate ended, to scale: laser matching alone 42 centimetres, with wheels and gyro 20, laser corrected by the map 12"><g fill="none" stroke="var(--wall)" stroke-width="1.5"><circle cx="116" cy="116" r="108"/><circle cx="116" cy="116" r="51.4"/><circle cx="116" cy="116" r="30.900" stroke="var(--fast)" stroke-width="2.500"/><path d="M108 116h16M116 108v16"/></g><g stroke="var(--soft)" fill="none"><path d="M181 30H252"/><path d="M165.500 101H252"/><path d="M137 139 160 176H252" stroke="var(--fast)"/></g><text x="262" y="34" class="n">42 cm</text><text x="262" y="56" class="q">Laser matching alone</text><text x="262" y="107" class="n">20 cm</text><text x="262" y="129" class="q">With wheels and gyro</text><text x="262" y="182" class="n f">12 cm</text><text x="262" y="204" class="f">Corrected by the map</text></svg></article>
+  <article class="run"><div><p class="small">Driving itself, 3 December</p><h3>Will it stop for something in the way?</h3><p>Its first day without a driver: seven runs and 99 m at 0.3 m/s. Something was in its path nine times. It stopped nine times, and came to rest within 9 cm. <a href="https://github.com/EngZaq/f1tenth_uj/blob/moatasem/real-car-tests/docs/real_car/AUTO_DAY_ANALYSIS_2026-12-03.md">Test report</a></p></div>
+    <div class="nine" role="img" aria-label="Nine stops out of nine"><b>9 of 9 stops</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="run"><div><p class="small">Driving itself, 6 to 22 December</p><h3>Does it hold the line as it gets faster?</h3><p>The first three are steady laps on 6 December. The last is the optimised line on 22 December, with a newer controller, on a different track. Six times the top speed cost 3 cm. <a href="https://github.com/EngZaq/f1tenth_uj/blob/moatasem/fixes-20261223/docs/real_car/SESSION_RESULTS_2026-12-06.md">6 December results</a></p></div>
+    <svg class="fig" viewBox="0 0 480 232" role="img" aria-label="RMS distance from the line by top speed: 4.0 centimetres at 0.5 metres per second, 4.0 at 0.7, 5.1 at 1.0, and 7.1 at up to 3.0"><path d="M20 190H476" stroke="var(--wall)"/><g stroke="var(--wall)" stroke-width="1.5"><path d="M92 190V94M121 190V94M164 190V68"/><path d="M448 190V20" stroke="var(--fast)" stroke-width="2.500"/></g><g fill="var(--wall)"><circle cx="92" cy="94" r="5"/><circle cx="121" cy="94" r="5"/><circle cx="164" cy="68" r="5"/><circle cx="448" cy="20" r="6.500" fill="var(--fast)"/></g><text x="82" y="78" text-anchor="end" class="n">4.0 cm</text><text x="176" y="62" class="n">5.1 cm</text><text x="432" y="30" text-anchor="end" class="n f">7.1 cm</text><g text-anchor="middle" class="q"><text x="86" y="214">0.5</text><text x="123" y="214">0.7</text><text x="166" y="214">1.0</text></g><text x="476" y="214" text-anchor="end">up to 3.0 m/s</text></svg></article>
+  <article class="run"><div><p class="small">Braking from speed, 12 to 23 December</p><h3>How far ahead must it look?</h3><p>At 3 m/s the car needs about 2.2 m to stop, so on 23 December we made the safety check look 2.6 m ahead. It began stopping in the bends, for walls the car was about to steer past. Replaying about 13 laps showed the price: 34 false stops at 2.6 m, none at 1.5. We went back to 1.5 m. That is shorter than the stop, so above 1 m/s the track has to be clear. <a href="https://github.com/EngZaq/f1tenth_uj/blob/b5beddffb1cb096e30554623dc39844b40969877/config/real_car/brake_table.yaml">Every setting and why it changed</a></p></div>
+    <div><svg class="fig" viewBox="0 0 480 246" role="img" aria-label="False stops in about 13 laps by how far ahead the check looks: none at 1.50 metres, 2 at 1.75, 9 at 2.00 and 34 at 2.60. The car needs 2.2 metres to stop from 3 metres per second."><path d="M4 196H476" stroke="var(--wall)"/><g fill="var(--wall)"><circle cx="17" cy="190.500" r="5.500"/><circle cx="50" cy="190.500" r="5.500"/><path d="M7 187V179H34L58 183V187Z"/><rect x="36" y="169" width="12" height="11" fill="var(--fast)"/></g><path d="M48 174 60 174" stroke="var(--fast)" stroke-dasharray="2 3"/><path d="M390 196V26" stroke="var(--wall)" stroke-dasharray="5 5"/><text x="380" y="36" text-anchor="end">needs 2.2 m to stop</text><g stroke="var(--wall)" stroke-width="4"><path d="M322.500 196V188M360 196V160M450 196V60"/></g><circle cx="285" cy="196" r="6" fill="var(--fast)"/><g text-anchor="middle"><text x="285" y="178" class="n f">0</text><text x="322.500" y="178" class="n">2</text><text x="360" y="150" class="n">9</text><text x="450" y="50" class="n">34</text></g><g text-anchor="middle" class="q"><text x="285" y="220" class="f">1.5 m</text><text x="360" y="220">2.0</text><text x="450" y="220">2.6 m</text></g></svg><p class="small">False stops in about 13 laps, by how far ahead the check looks. Purple is what the car uses.</p></div></article>
+</div></section>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:18px 48px;align-items:end;margin-bottom:28px}
+#lab{max-width:1240px;margin:auto}#err{height:150px}
+#verdict{font:300 clamp(21px,2.3vw,29px)/1.3 Saira,sans-serif;font-stretch:112%;max-width:none;margin:28px 0 48px;padding-left:30px;position:relative}#verdict::before{content:"";position:absolute;left:0;top:.38em;width:14px;aspect-ratio:1;background:var(--held)}#verdict.stop::before{background:var(--warn);outline:1px solid #000}
+.pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 72px;align-items:start}
+@media(max-width:900px){.desk,.pair{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#comp button{flex:1;padding-inline:8px}}
+</style>
+<section id="break-it" class="greyb band"><div class="in">
+  <div class="head"><h2>Make our controller fail</h2><p>The wheels don’t answer straight away. On 11 December we measured 0.26 s between a steering command and the car turning. At 3 m/s that is 78 cm of track with nothing happening. Change the delay and the speed and watch what it does to the lap.</p></div>
+  <div class="desk">
+    <div class="dial"><label for="delay">Steering delay <output id="o-delay" for="delay">0.25 s</output></label><input type="range" id="delay" min="0" max="0.35" step="0.05" value="0.25"></div>
+    <div class="dial"><label for="speed">Top speed <output id="o-speed" for="speed">3.0 m/s</output></label><input type="range" id="speed" min="1" max="3" step="0.5" value="3"></div>
+    <div class="seg" role="group" aria-label="Delay compensation" id="comp"><button data-c="0" aria-pressed="true">Steer from now</button><button data-c="1" aria-pressed="false">Steer from where it’ll be</button></div>
+  </div>
+  <canvas id="lab" role="img" aria-label="The hall map with the path the simulated car takes at your settings"></canvas>
+  <p id="verdict" role="status"></p>
+  <div class="pair">
+    <div><p style="margin-bottom:10px">How far off the line, second by second</p><canvas id="err" role="img" aria-label="Distance from the racing line over time, with the 40 centimetre stop limit"></canvas></div>
+    <div><p>The fix is a guess about the future: work out where the car will be when the wheels finally move, and steer from there. It buys real speed, and it runs out. Push the delay to 0.30 s and see.</p>
+    <p class="small" style="margin-top:12px">This runs in your browser. It’s the same kind of model we use to check a line before the car drives it, with no tyre slip, so a real floor is less forgiving. <a href="https://github.com/EngZaq/f1tenth_uj_sim/blob/ai/ga-racing-line/tools/ai_racing_line/closed_loop_check.py">Original code</a></p></div>
+  </div>
+</div></section>
+
+<style>
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 72px;align-items:start;border-top:1px solid var(--wall);padding-top:clamp(32px,4vw,52px)}.study h3{font-size:clamp(25px,2.7vw,35px);font-weight:300;margin-bottom:16px}.study p+p{margin-top:14px}.study .bars{margin-top:32px}.study .bars+.small{margin-top:20px}
+.study+.study{margin-top:clamp(64px,8vw,112px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.study+.study .show{order:-1}
+.key{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:12px;font-size:16px}.key span::before{content:"";display:inline-block;width:30px;border-top:1.5px dashed var(--wall);vertical-align:middle;margin-right:10px}.key .f{color:var(--fast)}.key .f::before{border-top:3px solid var(--fast)}
+.say{font:300 clamp(20px,1.95vw,25px)/1.35 Saira,sans-serif;font-stretch:112%;margin:18px 0 24px;min-height:4.1em;max-width:none}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;margin-top:14px}
+#floor{border:1px solid var(--hair)}#pad{border:1px solid var(--hair);cursor:crosshair;touch-action:pan-y}.x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:15px;color:var(--soft);margin-top:8px}.x span:nth-child(2){text-align:center}.x span:last-child{text-align:right}
+@media(max-width:900px){.study,.study+.study{grid-template-columns:minmax(0,1fr)}.study+.study .show{order:0}}@media(max-width:560px){#cases{flex-direction:row}#cases button{flex:1;padding-inline:8px}#sure button{flex:1}.two{gap:10px 24px}.two output{font-size:22px}}
+</style>
+<section id="ai" class="white band"><div class="in">
+  <div class="head"><h2>Three kinds of AI, one job each</h2><p>This is our AI course project, by Moatasem and me, built on the same car. A genetic algorithm finds the fast line, the purple one in <a href="#top">the race</a>. A neural network learns how the car really steers. A fuzzy system decides how much of the planned speed to use. The safety check sits underneath and listens to none of them.</p></div>
+  <article class="study">
+    <div><h3>A network that learned our steering</h3>
+      <p>Our controller steers by a simple model: ask for an angle, wait a moment, get that angle. The real car is messier. So we gave a small neural network 58,617 moments from our own runs on 20, 22 and 23 December. It sees the last half second of steering commands and the speed, and has to say how fast the car is turning. The gyro has the right answer.</p>
+      <p>It found two things the simple model lacks: about 3° of free play, so small commands partly disappear, and the point where the tyres let go.</p>
+      <div class="bars" role="group" aria-label="Turn rate error on a run the network never saw"><div style="--w:100%"><span>Our controller’s model</span><b>11.7°/s</b><i></i></div><div style="--w:66.8%"><span>Best model we could write by hand</span><b>7.8°/s</b><i></i></div><div class="ok" style="--w:54.1%"><span>The network</span><b>6.4°/s</b><i></i></div></div>
+      <p class="small">Typical error (RMS) in turn rate, on a whole run it had never seen. In a second test, with the car sliding, it only tied with the hand-written model. <a href="https://github.com/EngZaq/f1tenth_uj/blob/0656113af3e9d06d99221357d99d149ac5128122/tools/real_car_tests/steer_nn.py">The code</a></p></div>
+    <div class="show"><div class="key"><span>What our controller expects</span><span class="f">What the network says happens</span></div>
+      <canvas id="floor" role="img" aria-label="The car from above on 40 centimetre floor tiles, with the path the controller expects and the path the network predicts"></canvas>
+      <p class="say" id="net-says" role="status"></p>
+      <div class="two"><div class="dial"><label for="ask">Steering <output id="o-ask" for="ask">16° left</output></label><input type="range" id="ask" min="-16" max="16" step="1" value="-16"></div>
+        <div class="dial"><label for="pace">Speed <output id="o-pace" for="pace">2.0 m/s</output></label><input type="range" id="pace" min="1" max="2" step="0.1" value="2"></div></div>
+      <div class="ctl" id="cases"><button class="btn" data-a="3" data-v="1">A small correction</button><button class="btn" data-a="-16" data-v="2">A hard corner</button></div>
+      <p class="small" style="margin-top:18px">This is the trained network itself, running in your browser. The faint lines are the other steering angles at this speed. Where they crowd together, turning the wheels further does little. The tiles are 40 cm, like the ones in our hall.</p></div>
+  </article>
+  <article class="study">
+    <div><h3>Twelve rules for how fast it dares to go</h3>
+      <p>The plan sets a speed for every point of the line. Twenty times a second, the fuzzy system decides how much of it to use, from three things: how hard the next half second turns, how far off the line the car is, and how sure it is of its position. We wrote the rules from what the car had measured, not from guesses. The colours between the rules are the system blending them.</p>
+      <div class="bars" role="group" aria-label="Worst distance from the line on a slippery floor, in the simulator"><div style="--w:100%"><span>Planned speed, slippery floor</span><b>20.0 cm</b><i></i></div><div class="ok" style="--w:67%"><span>With the fuzzy system</span><b>13.4 cm</b><i></i></div></div>
+      <p class="small">Worst distance from the line, average of three simulated drives. The lap took 0.12 s longer. These numbers come from our simulator. On 27 December it <a href="https://github.com/EngZaq/f1tenth_uj/commit/b0f21d54405481de7e3269f743559044889cb10a">drove the real car</a>. <a href="https://github.com/EngZaq/f1tenth_uj/blob/c602ac1bad161527e3ca71505ca41c04800a97ad/tools/real_car_tests/fuzzy_speed.py">The rules</a></p></div>
+    <div class="show"><canvas id="pad" tabindex="0" role="application" aria-label="Share of the planned speed, by how hard the corner is and how far off the line the car is. Use the arrow keys to move the point."></canvas>
+      <div class="x"><span>Straight</span><span>Bend</span><span>Hard corner</span></div>
+      <p class="say" id="pad-says" role="status" style="min-height:2.7em"></p>
+      <p id="sure-label" style="margin-bottom:10px">How sure is the car of its position?</p><div class="seg" id="sure" role="group" aria-labelledby="sure-label"><button data-s="0" aria-pressed="true">Sure</button><button data-s="1" aria-pressed="false">Fairly sure</button><button data-s="2" aria-pressed="false">Not sure</button></div>
+      <p class="small" style="margin-top:18px">Drag the point to try a different corner or a bigger miss.</p></div>
+  </article>
+</div></section>
+
+<style>
+.tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 88px;align-items:center;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--hair)}.tale:first-of-type{border-color:var(--wall)}.tale:last-of-type{padding-bottom:0}.tale h3{font-size:clamp(25px,2.7vw,35px);font-weight:300;margin-bottom:16px}.tale .small{margin-top:14px}
+.tale .bars b{font-size:clamp(32px,3.8vw,50px)}.tale .bars i{height:5px}.tale .limit b{font-size:clamp(25px,3vw,40px)}#fan{aspect-ratio:2/1}
+@media(max-width:820px){.tale{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fooled" class="greyb band"><div class="in">
+  <div class="head"><h2>Four things that fooled us</h2><p>A CV lists what worked. This is the rest of the job.</p></div>
+  <article class="tale"><div><h3>The map bent itself</h3><p>Two simulated runs, one setting apart. With loop closure on, the mapping software decided late that it had been somewhere before and moved the car 1.6 m and 25° in a single step. The walls went with it. We switched it off in the simulator, and wrote a check that flags any run where the position jumps like that.</p><p class="small"><a href="https://github.com/EngZaq/f1tenth_uj_sim#2-verified-latest-result-and-why-loop-closure-is-temporarily-off">Both runs, 1 November</a></p></div>
+    <div class="bars" role="group" aria-label="Average wall position error"><div style="--w:100%"><span>Wall error with loop closure</span><b>22.5 cm</b><i></i></div><div class="ok" style="--w:20.8%"><span>Without it</span><b>4.7 cm</b><i></i></div></div></article>
+  <article class="tale"><div><h3>The safety check was too slow to be safe</h3><p>Twenty times a second the car asks whether its whole body fits through the path ahead. That leaves 50 ms per answer. My first version took 78 ms on the Jetson, so every answer came too late. I replaced the nested loops with one array calculation. If a check ever takes the whole 50 ms now, the car refuses to drive.</p><p class="small"><a href="https://github.com/EngZaq/f1tenth_uj/commit/ff966e9">The commit, 5 November</a></p></div>
+    <div class="bars limit" role="group" aria-label="Time per safety check against the 50 millisecond budget"><u style="left:63.9%">50 ms budget</u><div style="--w:100%"><span>First version</span><b>78.2 ms</b><i></i></div><div class="ok" style="--w:5.3%"><span>Rewritten</span><b>4.2 ms</b><i></i></div></div></article>
+  <article class="tale"><div><h3>Infinity didn’t mean clear</h3><p>When a LiDAR ray gets no echo, the driver reports infinity. It reads like open floor. It can also be a weak return or an edge the sensor filtered out. In one test, 42 of the 160 rays facing forward came back that way. We count those rays as unknown, never as free, and the car has to earn the space.</p><p class="small"><a href="https://github.com/EngZaq/f1tenth_uj/blob/zaq/hardware-integration/docs/LAKIBEAM_L1_RELIABILITY_2026-11-05.md">Sensor study, 5 November</a></p></div>
+    <div><svg id="fan" viewBox="0 0 640 320" role="img" aria-label="160 forward rays: 118 returned a distance, 42 returned nothing"></svg><p class="small">160 rays: 118 measured something, 42 (yellow) didn’t. The count is real; which rays went missing is drawn for illustration.</p></div></article>
+  <article class="tale"><div><h3>Our racing line lost</h3><p>The first version of our genetic algorithm won by 5 to 10%, against a baseline I had written myself. Against the method other teams use, from TU Munich, it was slower. I rebuilt it the same day: a penalty for wobble, and one scoring function for every line, ours or not. Then it won.</p><p class="small">Planned laps on the 10 December hall map. <a href="https://github.com/EngZaq/f1tenth_uj_sim/blob/ai/ga-racing-line/tools/ai_racing_line/README.md">Method and results</a></p></div>
+    <div class="bars" role="group" aria-label="Planned lap times"><div style="--w:100%"><span>Our first version</span><b>10.73 s</b><i></i></div><div style="--w:91.9%"><span>TU Munich’s method</span><b>9.86 s</b><i></i></div><div class="ok" style="--w:88%"><span>Our second version</span><b>9.44 s</b><i></i></div></div></article>
+</div></section>
+
+<style>
+#built .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px;margin-top:clamp(36px,4.5vw,64px)}#built h3{padding-bottom:14px;border-bottom:1px solid var(--wall)}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--hair)}dt{font-weight:600}dd{margin:0;font-size:16px;line-height:1.5}
+@media(max-width:900px){#built .cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="built" class="white band"><div class="in">
+  <h2>Also built</h2>
+  <div class="cols">
+    <div><h3>Machines and models</h3><dl>
+      <div><dt>Air levitation</dt><dd>A fan holds a ball at the height you ask for. We measured the rig with an Arduino, identified a model in MATLAB and tuned a PID on it.</dd></div>
+      <div><dt>Battery sorter</dt><dd>A machine for about 100 JOD that grades lithium-ion cells by their internal resistance, designed by a team of six. My part was the measurement: a 16-bit converter on an ESP32 and a constant-current load.</dd></div>
+      <div><dt>Vehicle steering</dt><dd>A state-space model in MATLAB of how tyre forces and steering lag shape an electric car’s path.</dd></div>
+      <div><dt>Micromouse</dt><dd>A maze robot that redraws its map at each new wall and flood-fills a way to the middle.</dd></div>
+      <div><dt>Sumo and line robots</dt><dd>One pushes opponents out of a ring without crossing the edge. Two follow a line, with four sensors and with seven.</dd></div>
+      <div><dt><a href="https://github.com/EngZaq/DC-Motor-Performance-analysis">DC motor</a></dt><dd>A Simulink model and small app for a shunt motor starting, braking and taking load.</dd></div>
+    </dl></div>
+    <div><h3>Software, at 42 Amman</h3><dl>
+      <div><dt>Minishell</dt><dd>A Unix shell in C, from reading the command line to starting the processes. Team project.</dd></div>
+      <div><dt>Webserv</dt><dd>An HTTP server in C++, handling requests straight from the sockets. Team project.</dd></div>
+      <div><dt><a href="https://github.com/EngZaq/CUB3D">cub3D</a></dt><dd>A first-person view drawn by casting rays through a flat map. It’s a LiDAR in reverse. Built in a pair.</dd></div>
+      <div><dt><a href="https://github.com/EngZaq/Philosophers">Philosophers</a></dt><dd>Threads that share too few forks, without deadlock or data races.</dd></div>
+      <div><dt><a href="https://github.com/EngZaq/inseption">Inception</a></dt><dd>NGINX, WordPress and MariaDB in containers, each built from a plain Debian image.</dd></div>
+      <div><dt>push_swap</dt><dd>Sorting a list with two stacks and a handful of allowed moves.</dd></div>
+    </dl></div>
+  </div>
+</div></section>
+
+<style>
+#people{--ground:var(--field);color:#fff}#people .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 72px;align-items:start}#people .lead p{font-size:clamp(19px,1.75vw,23px);line-height:1.55;max-width:none}
+.climb{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.climb li{border-top:1.5px solid #fff;padding:18px 32px 0 0;margin-top:calc(var(--s)*48px);position:relative}.climb li+li::before{content:"";position:absolute;left:0;top:-1.5px;width:1.5px;height:49.5px;background:#fff}.climb li+li{padding-left:22px}
+.climb time{color:#cdb4f5}.climb h3{margin:6px 0 12px;font-weight:400}.climb p,.deeds p{color:#e9e0f7;font-size:16px;line-height:1.55}#people h3.sub{margin-top:clamp(64px,8vw,112px);font-size:clamp(25px,2.7vw,35px);font-weight:300}
+.deeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:clamp(56px,7vw,96px);padding-top:32px;border-top:1px solid #fff4}.deeds h3{margin-bottom:10px;font-size:20px;font-weight:400}#people :focus-visible{outline-color:#fff}
+@media(max-width:980px){.climb{grid-template-columns:minmax(0,1fr);margin-top:26px;border-left:1.5px solid #fff}.climb li,.climb li+li{margin:0;border:0;padding:0 0 32px 24px}.climb li:last-child{padding-bottom:0}.climb li+li::before{display:none}.deeds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){#people .lead{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.deeds{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="people" class="band"><div class="in">
+  <div class="lead"><h2>The work I’m proudest of has no robot in it</h2><p>Makanak Makany is the University of Jordan team that helps students with disabilities through their exams and studies. I was its president. We read exams aloud for blind students, wrote for students who can’t write, and supported more than 1,000 students in one year. Nothing else I did at university mattered as much.</p></div>
+  <h3 class="sub">From volunteer to project manager</h3>
+  <ol class="climb">
+    <li style="--s:3"><time>2023</time><h3>Volunteer trainer, Jordan River Foundation</h3><p>I travelled to governorates far from Amman and taught robotics and Arduino to about 100 students who rarely get that chance. This is where I started teaching.</p></li>
+    <li style="--s:2"><time>2023 to 2024</time><h3>Activity leader and event organiser, ZMEX</h3><p>I joined the University of Jordan’s mechatronics student committee, leading activities and organising its events.</p></li>
+    <li style="--s:1"><time>2024 to 2025</time><h3>Leader, ZMEX</h3><p>I led a community of more than 400 students. I taught an Arduino workshop, brought in an expert for a 24-hour ROS 2 workshop, and arranged visits to Philadelphia Solar and Arab Potash.</p></li>
+    <li style="--s:0"><time>2024 to now</time><h3>Project manager, the university’s biggest student committee</h3><p>I run workshops and factory visits for 50 to 150 students at a time, and have organised five podcast series with about a million views. Our Instagram grew from 60,000 followers to over 135,000.</p></li>
+  </ol>
+  <div class="deeds">
+    <div><h3>Eureka Tech Academy, 2023 to now</h3><p>I teach robotics, Arduino, electronics, C++ and IoT part time, more than 200 students so far, and prepare competition teams. Top Coaches Award, 2024.</p></div>
+    <div><h3>National sumo robots, 2021</h3><p>I coordinated Jordan’s competition and coached more than 100 students for it.</p></div>
+    <div><h3>Qimam Fellowship, 2025</h3><p>One of 60 fellows chosen from 8,000 applicants.</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 72px;align-items:start}.mail{font:300 clamp(23px,3.3vw,42px)/1.2 Saira,sans-serif;font-stretch:112%;overflow-wrap:anywhere;text-underline-offset:8px}.links{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:30px}
+footer{border-top:1px solid var(--hair);padding-block:24px 36px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){#contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="white band"><div class="in">
+  <div><h2 style="margin-bottom:22px">Got a robot that misses?</h2><p>I’m looking for an internship in robotics, controls or embedded software from February 2027, in Jordan or the Gulf, and I can stay on full time. My degree finishes in June 2027.</p></div>
+  <div><a class="mail" href="mailto:zqaisi2004@gmail.com">zqaisi2004@gmail.com</a><div class="links"><button class="btn" id="copy">Copy address</button><a href="zaid-alqaisi-cv.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/zaid-alqaisi/">LinkedIn</a><a href="https://github.com/EngZaq">GitHub</a></div></div>
+</div></section>
+</main>
+<footer><div class="in">Zaid Al-Qaisi, Amman, 2026. The text is set in Atkinson Hyperlegible, a typeface made for readers with low vision.</div></footer>
+
+<script src="track.js"></script>
+<script src="steer-net.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {grid:G}=TRACK, CELL=G.cell, col=x=>(x-G.x0)/CELL, row=y=>(G.y0-y)/CELL;
+const bits=b=>{const raw=atob(b);return Uint8Array.from({length:G.w*G.h},(_,i)=>raw.charCodeAt(i>>3)>>(7-(i&7))&1)};
+const wall=bits(G.bits), lane=bits(G.lane);
+
+// ---- lines, speeds and laps (the car's own rule: grip in corners, then braking and accelerating limits) ----
+const lines=Object.fromEntries(['c','g15','g20','g25'].map(k=>{
+  const {x,y,k:kap}=TRACK[k],n=x.length,seg=x.map((_,i)=>Math.hypot(x[(i+1)%n]-x[i],y[(i+1)%n]-y[i]));
+  const yaw=x.map((_,i)=>Math.atan2(y[(i+1)%n]-y[(i-1+n)%n],x[(i+1)%n]-x[(i-1+n)%n]));
+  return[k,{x,y,k:kap,seg,yaw,n}]}));
+function plan(L,vmax,grip){
+  const {n,seg}=L,v=L.k.map(k=>Math.min(vmax,Math.sqrt(grip/Math.max(Math.abs(k),1e-4))));
+  for(let r=0;r<3;r++){
+    let s=v.indexOf(Math.min(...v));
+    for(let q=0;q<n;q++){const i=(s+q)%n,j=(i+1)%n;v[j]=Math.min(v[j],Math.sqrt(v[i]*v[i]+3*seg[i]))}
+    s=v.indexOf(Math.min(...v));
+    for(let q=0;q<n;q++){const j=(s-q+2*n)%n,i=(j-1+n)%n;v[i]=Math.min(v[i],Math.sqrt(v[j]*v[j]+2*(.89+.68*v[j])*seg[i]))}
+  }
+  const T=[0];for(let i=0;i<n;i++)T.push(T[i]+seg[i]/(.5*(v[i]+v[(i+1)%n])));
+  return{v,T}
+}
+function at(L,T,f){ // pose at fraction f of the lap time
+  const t=Math.min(f,.99999)*T[L.n];let a=0,b=L.n;while(b-a>1){const m=a+b>>1;T[m]<=t?a=m:b=m}
+  const u=(t-T[a])/(T[a+1]-T[a]),j=(a+1)%L.n;let d=L.yaw[j]-L.yaw[a];d-=2*Math.PI*Math.round(d/2/Math.PI);
+  return[L.x[a]+(L.x[j]-L.x[a])*u,L.y[a]+(L.y[j]-L.y[a])*u,L.yaw[a]+d*u]
+}
+
+// ---- drawing ----
+let C={};
+const colours=()=>{const p=document.createElement('span');document.body.append(p);
+  for(const k of['grey','free','wall','soft','fast','warn','hair']){p.style.color=`var(--${k})`;C[k]=getComputedStyle(p).color}p.remove()};
+colours();
+const rgb=c=>c.match(/[\d.]+/g).slice(0,3).map(Number), dpr=()=>Math.min(2,devicePixelRatio||1);
+function sheet(cv,h){const w=cv.clientWidth,d=dpr(),c=cv.getContext('2d');cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);return c}
+function glyph(c,fill){ // the car from above in metres, rear axle at the origin, nose towards +x; no fill = dashed outline
+  const body=()=>{c.beginPath();c.moveTo(-.04,-.075);c.lineTo(.2,-.075);c.lineTo(.305,-.045);c.lineTo(.305,.045);c.lineTo(.2,.075);c.lineTo(-.04,.075);c.closePath()};
+  if(!fill){c.strokeStyle=C.wall;c.lineWidth=.011;c.setLineDash([.03,.022]);body();c.stroke();c.setLineDash([]);return}
+  c.fillStyle=C.wall;for(const wx of[0,.26])for(const wy of[-.1,.1])c.fillRect(wx-.035,wy-.02,.07,.04);
+  c.fillStyle=fill;c.strokeStyle=C.free;c.lineWidth=.014;body();c.fill();c.stroke();c.fillStyle=C.free;c.beginPath();c.arc(.215,0,.032,0,7);c.fill()
+}
+function mapView(cv,tall){
+  const ctx=cv.getContext('2d'),off=document.createElement('canvas');off.width=G.w;off.height=G.h;
+  const V={ctx,off,seen:new Uint8Array(wall.length),s:1,
+    size(){const w=cv.clientWidth,up=tall&&innerWidth<=560,d=dpr();V.up=up;V.s=w/(up?G.h:G.w);const h=V.s*(up?G.w:G.h);
+      cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);V.d=d},
+    paint(){const o=off.getContext('2d'),im=o.createImageData(G.w,G.h),f=rgb(C.free),k=rgb(C.wall);
+      for(let i=0;i<wall.length;i++)if(V.seen[i]&&(wall[i]||lane[i])){const c=wall[i]?k:f;im.data.set([c[0],c[1],c[2],255],i*4)}o.putImageData(im,0,0)},
+    begin(){const s=V.s*V.d;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+      V.up?ctx.setTransform(0,s,-s,0,G.h*s,0):ctx.setTransform(s,0,0,s,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0)},
+    path(X,Y,a,b,style,w,dash){ctx.beginPath();for(let i=a;i<=b;i++){const j=i%X.length;ctx[i==a?'moveTo':'lineTo'](col(X[j]),row(Y[j]))}
+      ctx.strokeStyle=style;ctx.lineWidth=w/V.s;ctx.lineJoin=ctx.lineCap='round';ctx.setLineDash((dash||[]).map(q=>q/V.s));ctx.stroke();ctx.setLineDash([])},
+    car([x,y,th],fill){const k=Math.max(1,24/(.345/CELL*V.s)); // true outline, enlarged when it would be too small to see
+      ctx.save();ctx.translate(col(x),row(y));ctx.rotate(-th);ctx.scale(k/CELL,k/CELL);glyph(ctx,fill);ctx.restore()}
+  };return V
+}
+function scan(p,seen,step=1){ // 270 degree LiDAR sweep over the wall grid; returns the hit points
+  const cx=col(p[0]+.215*Math.cos(p[2])),cy=row(p[1]+.215*Math.sin(p[2])),out=[];
+  for(let a=-135;a<=135;a+=step){const r=-p[2]+a*Math.PI/180,dx=Math.cos(r)*.7,dy=Math.sin(r)*.7;let x=cx,y=cy,hit=0;
+    for(let q=0;q<230;q++){x+=dx;y+=dy;const c=x|0,w=y|0;if(x<0||y<0||c>=G.w||w>=G.h)break;const i=w*G.w+c;if(!wall[i]&&!lane[i])break;if(seen)seen[i]=1;if(wall[i]){hit=1;break}}
+    out.push([x,y,hit])}
+  return{cx,cy,out}
+}
+
+// ---- the race ----
+const RUNS=[{g:'g15',a:1.5,us:18.54,mid:24.82,tum:'18.43'},{g:'g20',a:2,us:16.85,mid:22.16,tum:'16.69'},{g:'g25',a:2.5,us:15.78,mid:20.40,tum:'15.55'}];
+const R=mapView($('race'),true);let run=RUNS[1],P,Q,t=-3.4,going=!still,shown=true,last=0;
+const pick=()=>{P=plan(lines[run.g],3,run.a).T;Q=plan(lines.c,3,run.a).T;$('tum').textContent=run.tum};
+const seeAll=V=>{V.seen.fill(1);V.paint()};
+function board(){for(const[k,lap]of[['us',run.us],['mid',run.mid]]){const u=Math.max(0,Math.min(t,lap));$('t-'+k).textContent=(t<=0?lap:u).toFixed(2)+' s';$('b-'+k).style.width=(t<=0?lap:u)/run.mid*100+'%'}}
+let scanned=0;
+function drawRace(){
+  const U=lines[run.g],M=lines.c;
+  if(t<0){ // one quick mapping lap: the LiDAR uncovers the hall
+    const L=lines.g20,to=Math.min(L.n-1,Math.floor((t+3.4)/3.2*L.n));for(;scanned<=to;scanned+=4)scan([L.x[scanned],L.y[scanned],L.yaw[scanned]],R.seen,.5);
+    R.paint();R.begin();const p=[L.x[to],L.y[to],L.yaw[to]];rays(p,.16);R.path(L.x,L.y,0,to,C.fast,2);R.car(p,C.fast);return
+  }
+  R.begin();
+  const p=at(U,P,t/run.us),q=at(M,Q,t/run.mid);
+  if(t<run.us)rays(p,.09);
+  R.path(M.x,M.y,0,M.n,C.wall,1,[2,5]);R.path(U.x,U.y,0,U.n,C.fast,1);
+  const ia=P.findIndex(v=>v>=Math.min(t/run.us,1)*P[U.n]),ib=Q.findIndex(v=>v>=Math.min(t/run.mid,1)*Q[M.n]);
+  R.path(M.x,M.y,0,Math.max(0,ib-1),C.wall,2);R.path(U.x,U.y,0,Math.max(0,ia-1),C.fast,3.5);
+  R.car(q,C.wall);R.car(p,C.fast)
+}
+function rays(p,al){const s=scan(p,null,2),c=R.ctx;c.globalAlpha=al;c.fillStyle=C.fast;c.beginPath();c.moveTo(s.cx,s.cy);for(const h of s.out)c.lineTo(h[0],h[1]);c.fill();c.globalAlpha=1;c.fillStyle=C.fast;for(const h of s.out)if(h[2])c.fillRect((h[0]|0)-.1,(h[1]|0)-.1,1.2,1.2)}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(shown){if(going){const was=t;t+=dt;if(was<0&&t>=0)seeAll(R);if(t>run.mid+3)t=0;drawRace();board()}labStep(dt)}
+  requestAnimationFrame(tick)}
+$('play').onclick=()=>{going=!going;if(t<0){t=0;seeAll(R)}$('play').textContent=going?'Pause':'Race';drawRace();board()};
+$('grip').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const o of $('grip').querySelectorAll('button'))o.setAttribute('aria-pressed',o==b);run=RUNS[b.dataset.g];pick();if(t<0)seeAll(R);t=going?0:run.us;drawRace();board()};
+
+// ---- the lab: pure pursuit on a kinematic car with delayed steering (port of closed_loop_check.py) ----
+const WB=.26,SL=.349,SR=.315,wrap=a=>a-2*Math.PI*Math.round(a/2/Math.PI);
+function simulate(L,vmax,grip,delay,comp){
+  const V=plan(L,vmax,grip).v,{x:X,y:Y,yaw:H,seg,n}=L,q=Array(Math.round(delay/.05)).fill(0),tr=[],laps=[];
+  let x=X[0],y=Y[0],th=H[0],v=0,de=0,cd=0,idx=0,T=0,mark=0,worst=0,stop=null;
+  const near=(from,ax,ay)=>{let k=from,b=1e9;for(let j=0;j<60;j++){const i=(from+j)%n,d=(X[i]-ax)**2+(Y[i]-ay)**2;if(d<b){b=d;k=i}}return k};
+  while(laps.length<2&&T<120){
+    const k=near(idx,x,y);if(k<idx&&idx-k>n/2){laps.push(T-mark);mark=T}idx=k;
+    const e=-(x-X[k])*Math.sin(H[k])+(y-Y[k])*Math.cos(H[k]),he=wrap(th-H[k]);
+    worst=Math.max(worst,Math.abs(e));tr.push([x,y,th,Math.abs(e),T]);
+    if(Math.abs(e)>.4||Math.abs(he)>.611){stop={T,e:Math.abs(e)};break}
+    let px=x,py=y,pt=th,kk=k;
+    if(comp&&delay&&v){const c=Math.tan(cd)/WB,ds=v*delay;
+      if(Math.abs(c)<1e-6){px+=ds*Math.cos(th);py+=ds*Math.sin(th)}else{pt=th+c*ds;px+=(Math.sin(pt)-Math.sin(th))/c;py-=(Math.cos(pt)-Math.cos(th))/c}kk=near(k,px,py)}
+    const look=Math.min(1.6,Math.max(.6,.3+.5*v));let j=kk,a=0;while(a<look){a+=seg[j];j=(j+1)%n}
+    const dx=X[j]-px,dy=Y[j]-py,lx=Math.cos(pt)*dx+Math.sin(pt)*dy,ly=-Math.sin(pt)*dx+Math.cos(pt)*dy;
+    cd=Math.max(-SR,Math.min(SL,Math.atan2(2*WB*Math.sin(Math.atan2(ly,lx)),Math.hypot(lx,ly))));
+    q.push(cd);const now=q.shift();
+    for(let i=0;i<10;i++){de+=(now-de)*.0625;let dv=(V[k]-v)*.005/.3;dv=dv>0?Math.min(dv,.0075):Math.max(dv,-(.89+.68*v)*.005);v=Math.max(0,v+dv);
+      x+=v*Math.cos(th)*.005;y+=v*Math.sin(th)*.005;th=wrap(th+v*Math.tan(de)/WB*.005);T+=.005}
+  }
+  return{tr,laps,worst,stop}
+}
+const B=mapView($('lab'));let sim,lt=0,comp=0,labOn=false;
+function solve(){
+  const d=+$('delay').value,v=+$('speed').value;sim=simulate(lines.g20,v,2,d,comp);lt=0;
+  $('o-delay').textContent=d.toFixed(2)+' s';$('o-speed').textContent=v.toFixed(1)+' m/s';
+  const cm=Math.round(sim.worst*100),o=$('verdict');o.className=sim.stop?'stop':'';
+  o.textContent=sim.stop?`Stopped after ${sim.stop.T.toFixed(1)} s. The car drifted ${sim.stop.e>.4?cm+' cm off the line':'too far off its heading'}, past the point where our real car stops itself.`
+    :`Two laps finished. At worst it was ${cm} cm off the line. Flying lap: ${sim.laps[1].toFixed(1)} s.`;
+  drawLab();drawErr()
+}
+function drawLab(){B.begin();const z=Math.max(.55,Math.min(1,$('lab').clientWidth/900)),L=lines.g20,tr=sim.tr,X=tr.map(p=>p[0]),Y=tr.map(p=>p[1]);
+  B.path(L.x,L.y,0,L.n,C.wall,1,[2,5]);B.path(X,Y,0,tr.length-1,C.fast,3*z);
+  for(let i=1;i<tr.length;i++)if(tr[i][3]>.25){let j=i;while(j<tr.length-1&&tr[j+1][3]>.25)j++;B.path(X,Y,i-1,j,C.wall,7*z);B.path(X,Y,i-1,j,C.warn,5*z);i=j+1}
+  const p=tr[Math.min(tr.length-1,Math.floor(lt/.05))];
+  if(sim.stop){const e=tr[tr.length-1],c=B.ctx;c.beginPath();c.arc(col(e[0]),row(e[1]),16*z/B.s,0,7);c.strokeStyle=C.wall;c.lineWidth=5*z/B.s;c.stroke();c.strokeStyle=C.warn;c.lineWidth=3*z/B.s;c.stroke()}
+  B.car(still?tr[tr.length-1]:p,C.fast)}
+function labStep(dt){if(!labOn||still)return;lt+=dt;const end=sim.tr[sim.tr.length-1][4];if(lt>end+1.5)lt=0;drawLab()}
+function drawErr(){const cv=$('err'),w=cv.clientWidth,h=150,c=sheet(cv,h);
+  const tr=sim.tr,end=Math.max(sim.stop?20:0,tr[tr.length-1][4]),X=t=>t/end*(w-2),Y=e=>h-24-e/.5*(h-34);
+  c.font='15px "Atkinson Hyperlegible Next",Verdana,sans-serif';c.fillStyle=C.soft;c.strokeStyle=C.wall;c.lineWidth=1;c.beginPath();c.moveTo(0,Y(0)+.5);c.lineTo(w,Y(0)+.5);c.stroke();
+  c.setLineDash([5,5]);c.beginPath();c.moveTo(0,Y(.4));c.lineTo(w,Y(.4));c.stroke();c.setLineDash([]);const left=sim.stop&&sim.stop.T/end>.5;c.textAlign=left?'left':'right';c.fillText('40 cm: the car stops itself',left?0:w,Y(.4)-8);
+  c.textAlign='left';c.fillText('0 s',0,h-4);c.textAlign='right';c.fillText(end.toFixed(0)+' s',w,h-4);
+  c.beginPath();for(const p of tr)c.lineTo(X(p[4]),Y(p[3]));c.strokeStyle=C.fast;c.lineWidth=1.8;c.stroke();c.lineTo(X(tr[tr.length-1][4]),Y(0));c.lineTo(0,Y(0));c.globalAlpha=.16;c.fillStyle=C.fast;c.fill();c.globalAlpha=1;
+  if(sim.stop){const p=tr[tr.length-1];c.beginPath();c.arc(X(p[4]),Y(p[3]),5,0,7);c.fillStyle=C.warn;c.strokeStyle=C.wall;c.lineWidth=1.5;c.fill();c.stroke()}}
+$('delay').oninput=$('speed').oninput=solve;
+$('comp').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const o of $('comp').children)o.setAttribute('aria-pressed',o==b);comp=+b.dataset.c;solve()};
+
+// ---- the AI project: the trained network and the fuzzy rules, ported from steer_nn.py and fuzzy_speed.py ----
+const F=new Float32Array(Uint8Array.from(atob(STEER_NET),c=>c.charCodeAt(0)).buffer);let at0=0;const take=n=>F.subarray(at0,at0+=n);
+const MU=take(26),SD=take(26),NETS=[0,1,2].map(()=>[[take(832),take(32)],[take(1024),take(32)],[take(32),take(1)]]);
+const layer=(x,[W,b])=>{const n=b.length,o=Array.from(b);for(let i=0;i<x.length;i++)for(let j=0;j<n;j++)o[j]+=x[i]*W[i*n+j];return o};
+const turnRate=h=>{const z=h.map((q,i)=>(q-MU[i])/SD[i]);return NETS.reduce((a,[p,q,r])=>a+layer(layer(layer(z,p).map(Math.tanh),q).map(Math.tanh),r)[0],0)/3};
+
+let duel;const RAD=Math.PI/180,fans={};
+const trail=(v,rate)=>{const L=[[0,0,0]];for(let i=0;i<Math.round(120/v);i++){const[x,y,th]=L[i];L.push([x+v*Math.cos(th)*.02,y+v*Math.sin(th)*.02,th+rate(i)*.02])}return L}; // 2.4 m in steps of 0.02 s
+const learned=(d,v)=>{const r=Array.from({length:25},(_,k)=>turnRate([...Array.from({length:25},(_,j)=>j<=k?d:0),v]));return{L:trail(v,i=>r[Math.min(i,24)]),got:Math.atan(r[24]*WB/v)/RAD}}; // the history is full after 25 steps, then the answer stays the same
+const expected=(d,v)=>{let e=0;return trail(v,i=>{e+=((i<5?0:d)-e)*.02/.12;return v*Math.tan(e)/WB})}; // the controller's model: 0.10 s wait, 0.12 s lag
+function drive(){ // from straight ahead: hold one steering command for 2.4 m. The slider is positive to the right, the network to the left
+  const s=+$('ask').value,d=-s*RAD,v=+$('pace').value,{L:a,got}=learned(d,v),b=expected(d,v);
+  duel={a,b,fan:fans[v]??=Array.from({length:17},(_,i)=>learned((i*2-16)*RAD,v).L)};
+  const ask=Math.abs(s),g=s?-Math.sign(s)*got:Math.abs(got),end=L=>L[L.length-1],gap=Math.round(Math.hypot(end(a)[0]-end(b)[0],end(a)[1]-end(b)[1])*100);
+  const need=v*v*Math.tan(ask*RAD)/WB,side=s<0?'left':'right';
+  $('o-ask').textContent=s?ask+'° '+side:'straight';$('o-pace').textContent=v.toFixed(1)+' m/s';
+  $('net-says').textContent=(s?`You asked for ${ask}°. The car ${g<.4?'hardly turns':'settles at '+g.toFixed(1)+'°'} and ends up ${gap} cm from where our controller expects it. `:`You asked for straight ahead. The car still pulls ${g.toFixed(1)}° to the ${got>0?'left':'right'}. `)
+    +(!s?'':need>3.5?`That turn needs ${need.toFixed(1)} m/s² of grip, and the tyres start to slide at about 3.5.`:g<.88*ask?'Small commands get lost in the free play.':g>1.03*ask?'Once the play is taken up, the wheels turn a little further than they are told.':'Here the simple model is about right.');
+  drawFloor()
+}
+function drawFloor(){const cv=$('floor'),w=cv.clientWidth,h=Math.round(w*.72),c=sheet(cv,h),s=h/3.15,oy=h-.28*s,T=.4*s;
+  c.strokeStyle=C.hair;c.lineWidth=1;c.beginPath();for(let x=(w/2+T/2)%T;x<w;x+=T){c.moveTo(x,0);c.lineTo(x,h)}for(let y=oy%T;y<h;y+=T){c.moveTo(0,y);c.lineTo(w,y)}c.stroke();
+  const line=(L,style,wd,dash)=>{c.beginPath();for(const p of L)c.lineTo(w/2-p[1]*s,oy-p[0]*s);c.strokeStyle=style;c.lineWidth=wd;c.lineJoin='round';c.setLineDash(dash||[]);c.stroke();c.setLineDash([])};
+  const car=(p,fill)=>{c.save();c.translate(w/2-p[1]*s,oy-p[0]*s);c.rotate(-Math.PI/2-p[2]);c.scale(s,s);glyph(c,fill);c.restore()};
+  c.globalAlpha=.32;for(const L of duel.fan)line(L,C.fast,1);c.globalAlpha=1;
+  line(duel.b,C.wall,1.5,[5,5]);line(duel.a,C.fast,3);car(duel.a[0],C.wall);car(duel.b[duel.b.length-1]);car(duel.a[duel.a.length-1],C.fast)}
+$('ask').oninput=$('pace').oninput=drive;
+$('cases').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('ask').value=b.dataset.a;$('pace').value=b.dataset.v;drive()};
+
+const trap=(x,[a,b,c,d])=>x<a||x>d?0:Math.min(b<=a?1:Math.min(1,(x-a)/(b-a)),d<=c?1:Math.min(1,(d-x)/(d-c)));
+const DEMAND=[[0,0,1,1.6],[1,1.75,1.75,2.5],[1.9,2.5,5,5]],OFF=[[0,0,.05,.1],[.05,.11,.11,.17],[.12,.18,.6,.6]],SURE=[[0,0,.07,.11],[.07,.12,.12,.17],[.15,.19,.3,.3]];
+const AX=Array.from({length:601},(_,i)=>.5+i*.001),SPEEDS=[[.5,.6,.7],[.65,.75,.85],[.8,.9,1],[.95,1,1.05],[1,1.05,1.1]].map(([a,b,c])=>AX.map(x=>trap(x,[a,b,b,c])));
+const RULES=[[4,3,2],[3,3,1],[3,2,0]],CEIL=[4,3,1]; // 0 very slow, 1 slow, 2 moderate, 3 as planned, 4 a little faster
+const centre=(w,st)=>{let m=0,s=0;for(let i=0;i<601;i+=st){let a=0;for(let k=0;k<5;k++)if(w[k])a=Math.max(a,Math.min(w[k],SPEEDS[k][i]));m+=a;s+=a*AX[i]}return s/m};
+const byRules=(d,e,st=1)=>{const D=DEMAND.map(q=>trap(d,q)),E=OFF.map(q=>trap(e,q)),w=[0,0,0,0,0];D.forEach((a,i)=>E.forEach((b,j)=>{const k=RULES[i][j];w[k]=Math.max(w[k],Math.min(a,b))}));return centre(w,st)};
+const ceiling=l=>{const w=[0,0,0,0,0];SURE.forEach((q,i)=>w[CEIL[i]]=Math.max(w[CEIL[i]],trap(l,q)));return centre(w,1)};
+const DM=3.2,EM=.25,NX=48,NY=30,field=Array.from({length:NX*NY},(_,i)=>byRules((i%NX+.5)/NX*DM,(1-((i/NX|0)+.5)/NY)*EM,5)),caps=[.05,.12,.2].map(ceiling);
+let spot=[2.62,.14],sure=0;const small=document.createElement('canvas');small.width=NX;small.height=NY;
+function drawPad(){const cv=$('pad'),w=cv.clientWidth,h=Math.round(w*(w<480?.76:.64)),c=sheet(cv,h),o=small.getContext('2d'),im=o.createImageData(NX,NY),f=rgb(C.free),k=rgb(C.fast),mix=s=>Math.max(0,Math.min(1,(1.05-s)/.45)),
+    ink=s=>{const u=mix(s),[a,b,g]=f.map((q,j)=>((q+(k[j]-q)*u)/255)**2.2);return .2126*a+.7152*b+.0722*g>.18?'#000':'#fff'};
+  field.forEach((s,i)=>{const u=mix(Math.min(s,caps[sure]));for(let j=0;j<3;j++)im.data[i*4+j]=f[j]+(k[j]-f[j])*u;im.data[i*4+3]=255});o.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(small,0,0,w,h);
+  const X=d=>d/DM*w,Y=e=>h-e/EM*h;c.textAlign='center';c.textBaseline='middle';c.font=`300 ${w<420?19:23}px Saira,sans-serif`;
+  for(const d of[.5,1.75,2.85])for(const e of[.045,.11,.2]){const s=Math.min(byRules(d,e),caps[sure]);c.fillStyle=ink(s);c.fillText(Math.round(s*100)+'%',X(d),Y(e))}
+  c.font='15px "Atkinson Hyperlegible Next",Verdana,sans-serif';c.textAlign='left';c.fillStyle=ink(Math.min(.9,caps[sure]));c.fillText('25 cm off the line',10,16);c.fillStyle=ink(caps[sure]);c.fillText('On the line',10,h-14);
+  const x=X(spot[0]),y=Y(spot[1]);for(const[r,s]of[[11,C.wall],[9.500,C.free],[6.500,C.wall]]){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=s;c.fill()}
+  const s=Math.min(byRules(...spot),caps[sure]),cm=Math.round(spot[1]*100);
+  $('pad-says').textContent=`${spot[0]<1.3?'A straight':spot[0]<2.2?'A bend':'A hard corner'}, ${cm<1?'on':cm+' cm off'} the line: ${Math.round(s*100)}% of the planned speed.`}
+const place=(d,e)=>{spot=[Math.max(.02,Math.min(DM-.02,d)),Math.max(0,Math.min(EM-.004,e))];drawPad()},pad=$('pad');
+const fromPointer=e=>{const r=pad.getBoundingClientRect();place((e.clientX-r.left)/r.width*DM,(1-(e.clientY-r.top)/r.height)*EM)};
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);fromPointer(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))fromPointer(e)};
+pad.onkeydown=e=>{const m={ArrowRight:[.1,0],ArrowLeft:[-.1,0],ArrowUp:[0,.01],ArrowDown:[0,-.01]}[e.key];if(m){e.preventDefault();place(spot[0]+m[0],spot[1]+m[1])}};
+$('sure').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const o of $('sure').children)o.setAttribute('aria-pressed',o==b);sure=+b.dataset.s;drawPad()};
+
+// ---- small figures ----
+{let s='',miss=new Set;for(const[a,n]of[[9,7],[31,3],[58,12],[97,5],[118,11],[149,4]])for(let i=0;i<n;i++)miss.add(a+i);
+ for(let i=0;i<160;i++){const a=(200+140*i/159)*Math.PI/180,r=miss.has(i)?300:150+70*Math.sin(i*.045+.6)+(i%5)*3,c=Math.cos(a),q=Math.sin(a);
+  s+=`<line x1="${320+26*c}" y1="${312+26*q}" x2="${320+r*c}" y2="${312+r*q}" stroke="var(--${miss.has(i)?'warn':'wall'})" stroke-width="${miss.has(i)?2.2:.9}"/>`}
+ $('fan').innerHTML=s+'<circle cx="320" cy="312" r="8" fill="var(--fast)"/>'}
+$('tally').innerHTML=[['11 were right',11,''],['2 were half right',2,'half'],['7 were wrong',7,'no']].map(([l,n,c])=>`<div class="${c}"><b>${l}</b>${'<i></i>'.repeat(n)}</div>`).join('');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('zqaisi2004@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address to copy it'}setTimeout(()=>$('copy').textContent='Copy address',2500)};
+
+// ---- start ----
+function redraw(){colours();R.size();B.size();R.paint();B.paint();drawRace();drawLab();drawErr();drawFloor();drawPad()}
+pick();R.size();B.size();seeAll(B);if(still){seeAll(R);t=9;$('play').textContent='Race'}
+solve();drawRace();board();drive();drawPad();document.fonts?.ready.then(()=>{drawPad();drawErr()});
+let wide=innerWidth;const onSize=new ResizeObserver(()=>{if(innerWidth!=wide){wide=innerWidth;redraw()}});onSize.observe(document.documentElement);
+const seenLab=new IntersectionObserver(e=>labOn=e[0].isIntersecting);seenLab.observe($('lab'));
+const seenName=new IntersectionObserver(e=>$('bar').classList.toggle('past',!e[0].isIntersecting),{rootMargin:'-60px 0px 0px'});seenName.observe($('name'));
+const onTheme=new MutationObserver(redraw);onTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redraw);document.addEventListener('visibilitychange',()=>shown=!document.hidden);
+requestAnimationFrame(n=>{last=n;requestAnimationFrame(tick)});
+}
+</script>
+</body>
+</html>
