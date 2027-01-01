@@ -9,6 +9,7 @@ network and the fuzzy speed rules all run in the visitor's browser.
 |---|---|
 | `index.html` | The page: text, styles and scripts |
 | `track.js` | The hall map from our car's LiDAR, and the racing lines |
+| `laps.js` | Laps the real car recorded on 21 December 2026, and that day's map |
 | `steer-net.js` | The trained steering network from our AI course project |
 | `zaid-alqaisi-cv.pdf` | My CV |
 | `fonts/` | Saira and Atkinson Hyperlegible Next, with their licences |
